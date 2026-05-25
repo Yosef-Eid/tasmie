@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ── Design tokens (dark mode only) ──────────────────────────────────────── */
+
+:root {
+  /* Page shell */
+  --shell-bg:          #1e1c20;
+  --shell-bg-subtle:   #27262b;
+
+  /* Mushaf page surface */
+  --page-bg:           #2e2a22;
+  --page-bg-header:    #3a3020;
+
+  /* Quran text */
+  --text-quran:        #f0e8d0;
+  --text-quran-muted:  #c8b890;
+
+  /* UI text */
+  --text-primary:      #e8dfc8;
+  --text-secondary:    #c0a870;
+  --text-muted:        #8a7a5a;
+  --text-faint:        #5a4e38;
+
+  /* Gold accent */
+  --gold:              #d4aa50;
+  --gold-dark:         #a07830;
+  --gold-light:        #f0cc70;
+
+  /* Status bar */
+  --bar-bg:            rgba(39,38,43,0.97);
+  --bar-border:        rgba(180,140,50,0.25);
+
+  /* Typing states */
+  --typing-cursor:     #e8a030;
+  --typing-correct:    #4ade80;
+  --typing-error:      #f87171;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-uthmani: var(--font-amiri-quran), 'Amiri Quran', serif;
+}
+
+html {
+  background-color: var(--shell-bg);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--shell-bg);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Uthmani font utility ─────────────────────────────────────────────────── */
+
+.font-uthmani {
+  font-family: var(--font-amiri-quran), 'Amiri Quran', 'Traditional Arabic', serif;
+}
+
+/* ── Typing animations ────────────────────────────────────────────────────── */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* Green flash: word just typed correctly — fades from green to normal ink */
+@keyframes just-correct {
+  0%   { color: var(--typing-correct); }
+  65%  { color: var(--typing-correct); }
+  100% { color: var(--text-quran); }
+}
+.word-just-correct {
+  animation: just-correct 0.55s ease-out forwards;
+}
+
+/* ── Surah panel scrollbar ────────────────────────────────────────────────── */
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(25, 60, 110, 0.3);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #C5A059, #8B6914);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #D4B06A, #9B7924);
+}
+
+/* ── Shell loading spinner ────────────────────────────────────────────────── */
+
+@keyframes shell-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: shell-spin 1s linear infinite;
+}
+
+@keyframes shell-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+.animate-pulse {
+  animation: shell-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
